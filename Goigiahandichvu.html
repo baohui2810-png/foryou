@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tỏ tình với em 💌</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #e57fc3, #fad0c4);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        button {
+            font-size: 1.2em;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: absolute;
+        }
+
+        #yes {
+            background-color: #4dff56;
+            color: white;
+        }
+
+        #yes:hover {
+            background-color: #ff1e56;
+            transform: scale(1.1);
+        }
+
+        #no {
+            background-color: #eb0606;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Gói dùng thử của quý khách đã gần hết hạn </h1>
+    <h2>Quý khách có muốn đăng kí gói vĩnh viễn ko ạ?💕</h2>
+    <button id="yes" style="left: 25%; top: 65%;">Đồng ý 💖</button>
+    <button id="no" style="left: 65%; top: 65%;">Từ chối 😅</button>
+
+    <script>
+        const noBtn = document.getElementById("no");
+        const yesBtn = document.getElementById("yes");
+
+        noBtn.addEventListener("mouseover", () => {
+            const body = document.body;
+            const bodyRect = body.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const newLeft = Math.random() * (bodyRect.width - btnRect.width);
+            const newTop = Math.random() * (bodyRect.height - btnRect.height);
+
+            noBtn.style.left = `${newLeft}px`;
+            noBtn.style.top = `${newTop}px`;
+        });
+
+        yesBtn.addEventListener("click", () => {
+            document.body.innerHTML = `
+        <h1>Yayyy! 💞 Cảm ơn quý khách đã tin tưởng vào dịch vụ của chúng tôi 😍</h1>
+        <h2> Chúng tôi cam kết sẽ không làm quý khách thất vọng💕 </>
+      `;
+        });
+    </script>
+
+</body>
+
+</html>
